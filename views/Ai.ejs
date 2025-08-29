@@ -1,0 +1,258 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+    href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400;700&family=Plus+Jakarta+Sans:ital,wght@0,200;0,400;0,600;0,800;1,200;1,400;1,600&display=swap"
+    rel="stylesheet">
+
+<style>
+    /* Reset and base */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background-color: #292a2d;
+        color: #f0f0f0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        display: flex;
+        height: 100vh;
+    }
+
+    /* Sidebar */
+    .side-bar {
+        width: 16%;
+        background-color: #212327;
+        display: flex;
+        flex-direction: column;
+        padding: 1.5rem 1rem;
+        height: 100vh;
+        color: white;
+    }
+
+    .side-bar h1 {
+        font-family: "DynaPuff", cursive;
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+    }
+
+    .side-bar button {
+        width: 60%;
+        color: white;
+        background: none;
+        border: 2px solid #0d6efd;
+        border-radius: 18%;
+        padding: 0.8rem 1rem;
+        margin-bottom: 1.5rem;
+        text-align: left;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+    }
+
+    .side-bar button:hover {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    .side-bar p {
+        font-size: 0.9rem;
+        opacity: 0.7;
+        margin-bottom: auto;
+    }
+
+    .side-bar .Logout {
+        margin-top: auto;
+        text-align: center;
+        border-radius: 50px !important;
+        padding: 0.7rem 1rem;
+        text-decoration: none;
+    }
+
+    /* Chat box */
+    .chat-box {
+        flex-grow: 1;
+        background-color: #37393f;
+        padding: 2rem 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        align-items: center;
+        color: white;
+        text-align: center;
+        overflow-y: auto;
+    }
+
+    .head-container h3 {
+        font-family: "DynaPuff", cursive;
+        font-weight: 700;
+        font-size: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .head-container img {
+        height: 50px;
+        width: auto;
+    }
+
+    .head-container p {
+        font-size: 1rem;
+        color: #ccc;
+        margin-bottom: 2rem;
+    }
+
+    /* Form */
+    form {
+        width: 100%;
+        max-width: 600px;
+        display: flex;
+        gap: 0.8rem;
+        margin-bottom: 3rem;
+    }
+
+    form input[type="text"] {
+        flex-grow: 1;
+        padding: 1rem 1.2rem;
+        border-radius: 30px;
+        border: none;
+        font-size: 1rem;
+        background-color: #4a4c52;
+        color: white;
+        transition: box-shadow 0.3s ease;
+    }
+
+    form input[type="text"]:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px #0d6efd;
+        background-color: #414449;
+    }
+
+    form button {
+        background-color: #0d6efd;
+        border: none;
+        border-radius: 30px;
+        padding: 0 2rem;
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    form button:hover {
+        background-color: #0b5ed7;
+    }
+
+    /* Results */
+    #results {
+        width: 100%;
+        max-width: 700px;
+        text-align: left;
+    }
+
+    #results ul {
+        list-style-type: none;
+        padding-left: 0;
+    }
+
+    #results ul li {
+        background-color: #2d2f36;
+        padding: 1.5rem 1.8rem;
+        border-radius: 16px;
+        margin-bottom: 1.5rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        position: relative;
+        border: 1px solid #3b3e47;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        animation: fadeInUp 0.5s ease;
+    }
+
+    #results ul li strong {
+        display: block;
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: #0d6efd;
+        margin-bottom: 0.5rem;
+    }
+
+    #results ul li pre {
+        background-color: #1e1f24;
+        padding: 1rem;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-family: 'Courier New', monospace;
+        color: #00e676;
+        margin-top: 1rem;
+    }
+
+    #results p {
+        font-style: italic;
+        font-size: 1rem;
+        color: #bbbbbb;
+    }
+
+    /* Optional: fade-in animation */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="side-bar">
+    <h1>deepSeek</h1>
+    <a href="/deepsheek" class="btn btn-outline-primary">
+        <i class="fa-solid fa-comments"></i>&nbsp; New chat </a> 
+    <p>Today</p>
+    <a href="/logout" class="btn btn-primary Logout">Logout</a>
+</div>
+
+<div class="chat-box">
+    <div class="head-container">
+        <h3>
+            <img class="hide-bg" src="deepseek-color.svg" alt="deepSeek logo" />
+            Hi, I'm DeepSeek.
+        </h3>
+        <p>How can I help you today?</p>
+    </div>
+
+    <form method="POST" action="/search">
+        <input type="text" name="query" placeholder="Ask DeepSeek AI..." required autofocus />
+
+        <button type="submit">Search</button>
+    </form>
+
+    <div id="results">
+        <% if (results && results.length> 0) { %>
+            <ul>
+                <% results.forEach(result=> { %>
+                    <li>
+                        <strong>
+                            <%= result.title %>
+                        </strong><br />
+                        <%= result.description || '' %>
+                    </li>
+                    <% }); %>
+            </ul>
+            <% } else if (typeof query !=="undefined" ) { %>
+                <p>No results found for "<%= query %>"</p>
+                <% } %>
+    </div>
+</div>

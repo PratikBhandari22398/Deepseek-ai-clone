@@ -1,0 +1,140 @@
+<%- include("includes/boiler") %>
+    <style>
+        .head-container {
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .head-container h1 {
+            font-family: "DynaPuff", system-ui;
+            font-size: 3.5rem;
+            color: rgb(58 129 255);
+            margin-bottom: 21px;
+        }
+
+        .head-container h4 {
+            font-size: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .head-container p {
+            font-size: 15px;
+            opacity: 0.4;
+            margin-bottom: 30px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .Box {
+            background-image: url("Soft blue wave background _ Premium Vector.jpeg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-color: #f8f9fa;
+            min-height: 65vh;
+        }
+
+        .card {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border: none;
+            border-radius: 12px;
+            transition: transform 0.2s ease;
+            position: relative;
+        }
+
+        .card-title {
+            color: rgb(58 129 255);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .btn-primary {
+            background-color: #3a81ff;
+            border-radius: 20px;
+            padding: 6px 16px;
+        }
+
+        /* QR Code styles */
+        .qrcode {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            text-align: center;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        #api-card:hover .qrcode {
+            opacity: 1;
+            display: inline-block;
+        }
+    </style>
+
+    <div class="container-fluid Box">
+        <div class="head-container">
+            <p>🎉 DeepSeek-R1 upgraded with deeper insights and stronger reasoning, now live on web, app, and API. Click
+                for details.</p>
+            <h1>deepSeek</h1>
+            <h4><b>Into the unknown</b></h4>
+        </div>
+
+        <div class="card-container">
+            <div class="row g-4 justify-content-center">
+                <!-- Smart Search Card -->
+                <div class="col-md-3">
+                    <a href="/signup" style="text-decoration: none; color: inherit;">
+                        <div class="card p-3 Smart-Search">
+                            <div class="card-body">
+                                <h5 class="card-title"><b>Smart Search</b></h5>
+                                <p class="card-text">
+                                    Explore topics with AI-powered insights.<br>
+                                    Experience the intelligent model.
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- API Access Card -->
+                <div class="col-md-3">
+                    <div class="card p-3" id="api-card">
+                        <div class="card-body">
+                            <h5 class="card-title"><b>API Access</b></h5>
+                            <p class="card-text">
+                                Chat on the go with DeepSeek-V3<br>Your free all-in-one AI tool
+                            </p>
+                            <!-- <div id="qrcode-container" class="qrcode"></div> -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <%- include("includes/footer") %>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+            integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const qrcodeContainer = document.getElementById("qrcode-container");
+
+                // Ensure QR code is only generated once
+                if (qrcodeContainer && qrcodeContainer.innerHTML.trim() === "") {
+                    new QRCode(qrcodeContainer, {
+                        text: "https://platform.deepseek.com/api-keys",
+                        width: 128,
+                        height: 128,
+                        colorDark: "#000000",
+                        colorLight: "#ffffff",
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                }
+            });
+        </script>
